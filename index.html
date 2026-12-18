@@ -33,4 +33,30 @@ ask=function(t){const topic=responses.findIndex(r=>r[0].test(t));if(topic>=0||!p
 $('chatReset').addEventListener('click',()=>{previousTopic=''});
 $('eraseRecord').addEventListener('click',()=>{previousTopic=''});
 $('stop').addEventListener('click',()=>$('oracleScene').classList.remove('speaking'));
+
+const livePanel=document.createElement('div');
+livePanel.innerHTML='<div class="controls"><label><input type="checkbox" id="liveOracle"> Enable local AI (sends up to eight recent conversation messages to the local runtime)</label></div><p id="liveStatus" role="status">Offline scripted mode.</p>';
+$('chatForm').before(livePanel);
+const scriptedAsk=ask;let liveBusy=false,liveEpoch=0;
+const liveAllowed=location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8765';
+$('liveOracle').disabled=!liveAllowed;
+if(!liveAllowed)$('liveStatus').textContent='Offline mode. Launch the optional local runtime to enable AI.';
+$('liveOracle').onchange=()=>{$('liveStatus').textContent=$('liveOracle').checked?'Local AI requested; model availability checked on each request.':'Offline scripted mode.';liveEpoch++};
+for(const id of ['chatReset','eraseRecord','v4Private'])$(id).addEventListener('click',()=>{liveEpoch++});
+ask=async function(t){
+ if(liveBusy)return;
+ if(!$('liveOracle').checked||responses[0][0].test(t)){scriptedAsk(t);return}
+ const epoch=liveEpoch;liveBusy=true;
+ const history=Array.from($('chatlog').children).slice(-7).map(d=>({role:d.classList.contains('visitor')?'user':'assistant',content:(d.lastChild?.textContent||'').slice(0,1200)})).filter(m=>m.content);
+ $('liveStatus').textContent='Consulting the local model…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),50000);
+ try{
+ const res=await fetch('/api/oracle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...history,{role:'user',content:t.slice(0,1200)}]}),signal:controller.signal});
+ if(!res.ok)throw Error('Unavailable');
+ const data=await res.json();if(typeof data.reply!=='string'||!data.reply.trim())throw Error('Invalid reply');
+ if(epoch!==liveEpoch)return;
+ message('You',t);message('Seraphina',data.reply);$('liveStatus').textContent='Local AI response · symbolic reflection, not prediction.';
+ }catch(e){if(epoch===liveEpoch){scriptedAsk(t);$('liveStatus').textContent='Local AI unavailable; scripted fallback used.'}}
+ finally{clearTimeout(timer);liveBusy=false}
+};
 </script></body></html>
