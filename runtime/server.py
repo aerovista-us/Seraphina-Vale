@@ -1,11 +1,13 @@
-import os, json, urllib.request
+import os, json, urllib.request, sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from persona import SERAPHINA, payload, mood_for
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import BoundedSemaphore
 
 MODEL = os.environ.get("SERAPHINA_MODEL", "")
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT = "You are Seraphina Vale, a fictional mature oracle. Warm, witty, grounded. Tarot is symbolic, not prediction. Never claim supernatural knowledge or provide professional advice. Encourage autonomy. Acknowledge AI identity. For immediate danger encourage emergency support. Keep replies under 180 words."
 slots = BoundedSemaphore(1)
 
 class Handler(SimpleHTTPRequestHandler):
@@ -45,12 +47,12 @@ class Handler(SimpleHTTPRequestHandler):
         if not MODEL: return self.reply(503,{"error":"Model not configured"})
         if not slots.acquire(False): return self.reply(429,{"error":"Oracle busy"})
         try:
-            payload=json.dumps({"model":MODEL,"stream":False,"messages":[{"role":"system","content":PROMPT}]+turns,"options":{"num_predict":320}}).encode()
-            req=urllib.request.Request("http://127.0.0.1:11434/api/chat",data=payload,headers={"Content-Type":"application/json"})
+            body=json.dumps(payload(SERAPHINA,MODEL,turns)).encode()
+            req=urllib.request.Request("http://127.0.0.1:11434/api/chat",data=body,headers={"Content-Type":"application/json"})
             with urllib.request.urlopen(req,timeout=45) as response:
                 answer=json.loads(response.read(1000000))["message"]["content"]
             if not isinstance(answer,str) or not answer.strip(): raise ValueError()
-            self.reply(200,{"reply":answer[:4000]})
+            self.reply(200,{"reply":answer[:4000],"mood":mood_for(turns[-1]["content"])})
         except Exception:
             self.reply(502,{"error":"Local model unavailable"})
         finally: slots.release()
