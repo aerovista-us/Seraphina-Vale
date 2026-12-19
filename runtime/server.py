@@ -1,4 +1,4 @@
-import os, json, urllib.request, sys
+import os, json, urllib.request, sys, re
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from persona import SERAPHINA, payload, mood_for
@@ -50,8 +50,11 @@ class Handler(SimpleHTTPRequestHandler):
             body=json.dumps(payload(SERAPHINA,MODEL,turns)).encode()
             req=urllib.request.Request("http://127.0.0.1:11434/api/chat",data=body,headers={"Content-Type":"application/json"})
             with urllib.request.urlopen(req,timeout=45) as response:
-                answer=json.loads(response.read(1000000))["message"]["content"]
+                result=json.loads(response.read(1000000))
+                answer=result["message"]["content"]
+            if result.get("done_reason")=="length": raise ValueError("Incomplete response")
             if not isinstance(answer,str) or not answer.strip(): raise ValueError()
+            if re.search(r"^(?:okay,? the user|the user (?:wants|asks)|hmm[, .]|first,? i need|<think>)",answer.strip(),re.I): raise ValueError("Planning text")
             self.reply(200,{"reply":answer[:4000],"mood":mood_for(turns[-1]["content"])})
         except Exception:
             self.reply(502,{"error":"Local model unavailable"})
