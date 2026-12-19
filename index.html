@@ -55,7 +55,7 @@ ask=async function(t){
  if(!res.ok)throw Error('Unavailable');
  const data=await res.json();if(typeof data.reply!=='string'||!data.reply.trim())throw Error('Invalid reply');
  if(epoch!==liveEpoch)return;
- message('You',t);message('Seraphina',data.reply);$('liveStatus').textContent='Local AI response · symbolic reflection, not prediction.';
+ message('You',t);message('Seraphina',data.reply);setTimeout(()=>{if(epoch===liveEpoch)window.dispatchEvent(new CustomEvent('violet-stage',{detail:data.mood==='reading'?'reading':'reflecting'}))},0);$('liveStatus').textContent='Local AI response · symbolic reflection, not prediction.';
  }catch(e){if(epoch===liveEpoch){scriptedAsk(t);$('liveStatus').textContent='Local AI unavailable; scripted fallback used.'}}
  finally{clearTimeout(timer);liveBusy=false}
 };
