@@ -24,7 +24,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/oracle/status":
             return self.reply(200,{"configured":bool(MODEL)})
-        if self.path.split("?")[0] not in ("/","/index.html","/studio/","/studio/index.html","/studio/assets.json","/studio/studio.js","/studio/living.js","/studio/character.js","/studio/player.js","/studio/oracle-stage.js") and not self.path.startswith("/images/"):
+        if self.path.split("?")[0] not in ("/","/index.html","/studio/","/studio/index.html","/studio/assets.json","/studio/studio.js","/studio/living.js","/studio/character.js","/studio/player.js","/studio/oracle-stage.js") and not (self.path.startswith("/images/") and Path(self.translate_path(self.path)).resolve().is_relative_to(ROOT / "images") and Path(self.translate_path(self.path)).is_file()):
             return self.send_error(404)
         if self.path == "/": self.path="/index.html"
         super().do_GET()
