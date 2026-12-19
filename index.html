@@ -39,7 +39,15 @@ $('chatForm').before(livePanel);
 const scriptedAsk=ask;let liveBusy=false,liveEpoch=0;
 const liveAllowed=location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8765';
 $('liveOracle').disabled=!liveAllowed;
-if(!liveAllowed)$('liveStatus').textContent='Offline mode. Launch the optional local runtime to enable AI.';
+if(!liveAllowed)$('liveStatus').textContent='Scripted preview · shared AI connection not admitted on this host.';
+if(location.protocol==='http:'||location.protocol==='https:'){
+ fetch('/api/oracle/status',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(async r=>{
+ if(!r.ok)throw Error('Status unavailable');const status=await r.json();
+ if($('liveOracle').checked)return;
+ $('liveStatus').textContent=!liveAllowed?'Scripted preview · '+(status.configured?'runtime configured, but this origin is not authorized for live AI.':'runtime reports no configured AI connection.'):status.configured?'Local AI configured · enable to test inference.':'Scripted mode · no model configured.';
+ $('liveOracle').disabled=!liveAllowed||status.configured!==true;
+ }).catch(()=>{if(!$('liveOracle').checked)$('liveStatus').textContent='Scripted mode · AI status endpoint unreachable.'});
+}
 $('liveOracle').onchange=()=>{$('liveStatus').textContent=$('liveOracle').checked?'Local AI requested; model availability checked on each request.':'Offline scripted mode.';liveEpoch++};
 for(const id of ['chatReset','eraseRecord','v4Private'])$(id).addEventListener('click',()=>{liveEpoch++});
 ask=async function(t){
