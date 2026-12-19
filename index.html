@@ -43,9 +43,10 @@ if(!liveAllowed)$('liveStatus').textContent='Offline mode. Launch the optional l
 $('liveOracle').onchange=()=>{$('liveStatus').textContent=$('liveOracle').checked?'Local AI requested; model availability checked on each request.':'Offline scripted mode.';liveEpoch++};
 for(const id of ['chatReset','eraseRecord','v4Private'])$(id).addEventListener('click',()=>{liveEpoch++});
 ask=async function(t){
- if(liveBusy)return;
- if(!$('liveOracle').checked||responses[0][0].test(t)){scriptedAsk(t);return}
- const epoch=liveEpoch;liveBusy=true;
+ if(responses[0][0].test(t)){liveEpoch++;scriptedAsk(t);return}
+ if(liveBusy){$('liveStatus').textContent='Please wait for the current reply.';return}
+ if(!$('liveOracle').checked){scriptedAsk(t);return}
+ const epoch=liveEpoch;liveBusy=true;window.dispatchEvent(new CustomEvent('violet-stage',{detail:'listening'}));
  const history=Array.from($('chatlog').children).slice(-7).map(d=>({role:d.classList.contains('visitor')?'user':'assistant',content:(d.lastChild?.textContent||'').slice(0,1200)})).filter(m=>m.content);
  $('liveStatus').textContent='Consulting the local model…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),50000);
