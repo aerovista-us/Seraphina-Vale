@@ -30,5 +30,5 @@ class Gateway(unittest.TestCase):
                 payload=json.loads(req.data);self.assertEqual(payload["messages"][0]["role"],"system");return Response()
             return original(req,*args,**kwargs)
         with patch.object(m,"MODEL","test-model"),patch.object(m.urllib.request,"urlopen",side_effect=route):
-            self.assertEqual(self.post(data),(200,{"reply":"Consider a practical next step."}))
+            self.assertEqual(self.post(data),(200,{"reply":"Consider a practical next step.","mood":"reflecting"}))
 if __name__=="__main__":unittest.main()
