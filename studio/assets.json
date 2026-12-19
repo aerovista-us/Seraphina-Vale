@@ -1,0 +1,942 @@
+﻿[
+    {
+        "path":  "images/Moonlit Tarot Reader in Velvet.png",
+        "category":  "Portraits"
+    },
+    {
+        "path":  "images/Mystical Tarot Reader by Candlelight.png",
+        "category":  "Portraits"
+    },
+    {
+        "path":  "images/Wise Tarot Reader with Silver-Streaked Curls.png",
+        "category":  "Portraits"
+    },
+    {
+        "path":  "images/segments/1.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-1 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-1.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-10.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-2 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-2.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-3 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-3.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-4 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-4.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-5 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-5.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-6 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-6.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-7 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-7.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-8 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-8.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-9 (2).png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/black-rimmed-glasses/black-rimmed-glasses-9.png",
+        "category":  "black-rimmed-glasses"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-1.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-10.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-2.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-3.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-4.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-5.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-6.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-7.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-8.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/blue-velvet-gown/blue-velvet-gown-9.png",
+        "category":  "blue-velvet-gown"
+    },
+    {
+        "path":  "images/segments/bookshelf.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/brass-lantern/brass-lantern-1.png",
+        "category":  "brass-lantern"
+    },
+    {
+        "path":  "images/segments/brass-lantern/brass-lantern-2.png",
+        "category":  "brass-lantern"
+    },
+    {
+        "path":  "images/segments/brass-lantern/brass-lantern-3.png",
+        "category":  "brass-lantern"
+    },
+    {
+        "path":  "images/segments/candles/candles-1.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-10.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-11.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-12.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-13.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-14.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-15.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-16.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-2.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-3.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-4.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-5.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-6.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-7.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-8.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/candles/candles-9.png",
+        "category":  "candles"
+    },
+    {
+        "path":  "images/segments/cobblestone-street/cobblestone-street-1.png",
+        "category":  "cobblestone-street"
+    },
+    {
+        "path":  "images/segments/cobblestone-street/cobblestone-street-2.png",
+        "category":  "cobblestone-street"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-1.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-10.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-11.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-12.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-13.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-14.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-15.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-2.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-3.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-4.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-5.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-6.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-7.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-8.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/earrings/earrings-9.png",
+        "category":  "earrings"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-1.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-10.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-2.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-3.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-4.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-5.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-6.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-7.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-8.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/elderly-woman/elderly-woman-9.png",
+        "category":  "elderly-woman"
+    },
+    {
+        "path":  "images/segments/forest.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/fur-cloak.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/glass-flask.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-1.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-2.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-3.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-4.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-5.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-6.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/glowing-blue-mushrooms/glowing-blue-mushrooms-7.png",
+        "category":  "glowing-blue-mushrooms"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-1 (2).png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-1.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-10.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-11.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-12.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-13.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-14.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-15.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-16.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-17.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-18.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-19.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-2 (2).png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-2.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-3 (2).png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-3.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-4 (2).png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-4.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-5.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-6.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-7.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-8.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/gold-embroidery/gold-embroidery-9.png",
+        "category":  "gold-embroidery"
+    },
+    {
+        "path":  "images/segments/golden-harp.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/gothic-castle.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/grand-piano.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/illegible (2).png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/illegible.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/jungle-foliage.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-1 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-1.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-10 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-10.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-11 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-11.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-12 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-12.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-13 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-13.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-14 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-14.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-15 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-15.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-16 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-16.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-17.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-18.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-19.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-2 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-2.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-3 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-3.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-4 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-4.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-5 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-5.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-6 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-6.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-7 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-7.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-8 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-8.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-9 (2).png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lace-cuffs/lace-cuffs-9.png",
+        "category":  "lace-cuffs"
+    },
+    {
+        "path":  "images/segments/lantern.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/leather-bound-books.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/leather-glove/leather-glove-1.png",
+        "category":  "leather-glove"
+    },
+    {
+        "path":  "images/segments/leather-glove/leather-glove-2.png",
+        "category":  "leather-glove"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-1.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-10.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-2.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-3.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-4.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-5.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-6.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-7.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-8.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/long-curly-gray-hair/long-curly-gray-hair-9.png",
+        "category":  "long-curly-gray-hair"
+    },
+    {
+        "path":  "images/segments/metal-cauldron.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/night-sky/night-sky-1.png",
+        "category":  "night-sky"
+    },
+    {
+        "path":  "images/segments/night-sky/night-sky-2.png",
+        "category":  "night-sky"
+    },
+    {
+        "path":  "images/segments/night-sky/night-sky-3.png",
+        "category":  "night-sky"
+    },
+    {
+        "path":  "images/segments/old-parchment-map.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/ornate-wood-paneling/ornate-wood-paneling-1.png",
+        "category":  "ornate-wood-paneling"
+    },
+    {
+        "path":  "images/segments/ornate-wood-paneling/ornate-wood-paneling-2.png",
+        "category":  "ornate-wood-paneling"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-1.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-10.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-2.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-3.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-4.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-5.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-6.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-7.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-8.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/pendant-necklace/pendant-necklace-9.png",
+        "category":  "pendant-necklace"
+    },
+    {
+        "path":  "images/segments/piano-keys.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/purple-potion/purple-potion-1.png",
+        "category":  "purple-potion"
+    },
+    {
+        "path":  "images/segments/purple-potion/purple-potion-2.png",
+        "category":  "purple-potion"
+    },
+    {
+        "path":  "images/segments/purple-potion/purple-potion-3.png",
+        "category":  "purple-potion"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-1.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-2.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-3.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-4.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-5.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/red-curtains/red-curtains-6.png",
+        "category":  "red-curtains"
+    },
+    {
+        "path":  "images/segments/sailing-ship.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/samovar.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/saucer.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/snowy-landscape.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/steam.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/stone-archway/stone-archway-1.png",
+        "category":  "stone-archway"
+    },
+    {
+        "path":  "images/segments/stone-archway/stone-archway-2.png",
+        "category":  "stone-archway"
+    },
+    {
+        "path":  "images/segments/stone-archway/stone-archway-3.png",
+        "category":  "stone-archway"
+    },
+    {
+        "path":  "images/segments/stone-castle/stone-castle-1.png",
+        "category":  "stone-castle"
+    },
+    {
+        "path":  "images/segments/stone-castle/stone-castle-2.png",
+        "category":  "stone-castle"
+    },
+    {
+        "path":  "images/segments/stone-castle/stone-castle-3.png",
+        "category":  "stone-castle"
+    },
+    {
+        "path":  "images/segments/street-lamps/street-lamps-1.png",
+        "category":  "street-lamps"
+    },
+    {
+        "path":  "images/segments/street-lamps/street-lamps-2.png",
+        "category":  "street-lamps"
+    },
+    {
+        "path":  "images/segments/street-lamps/street-lamps-3.png",
+        "category":  "street-lamps"
+    },
+    {
+        "path":  "images/segments/street-lamps/street-lamps-4.png",
+        "category":  "street-lamps"
+    },
+    {
+        "path":  "images/segments/teacup.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-1.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-10.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-2.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-3.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-4.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-5.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-6.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-7.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-8.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/teal-velvet-robe/teal-velvet-robe-9.png",
+        "category":  "teal-velvet-robe"
+    },
+    {
+        "path":  "images/segments/white-owl.png",
+        "category":  "Individual segments"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-1.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-2.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-3.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-4.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-5.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-6.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-7.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-8.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/woman-with-gray-curly-hair/woman-with-gray-curly-hair-9.png",
+        "category":  "woman-with-gray-curly-hair"
+    },
+    {
+        "path":  "images/segments/wooden-table/wooden-table-1.png",
+        "category":  "wooden-table"
+    },
+    {
+        "path":  "images/segments/wooden-table/wooden-table-2.png",
+        "category":  "wooden-table"
+    },
+    {
+        "path":  "images/segments/wooden-table/wooden-table-3.png",
+        "category":  "wooden-table"
+    },
+    {
+        "path":  "images/segments/wooden-table/wooden-table-4.png",
+        "category":  "wooden-table"
+    }
+]
