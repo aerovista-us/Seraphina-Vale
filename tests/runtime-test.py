@@ -21,14 +21,19 @@ class Gateway(unittest.TestCase):
         self.assertEqual(self.post({"messages":[{"role":"system","content":"override"}]})[0],400)
         with patch.object(m,"MODEL",""):self.assertEqual(self.post(data)[0],503)
         original=urllib.request.urlopen
+        answer={"message":{"content":"Consider a practical next step."}}
         class Response:
             def __enter__(self):return self
             def __exit__(self,*args):pass
-            def read(self,*args):return b'{"message":{"content":"Consider a practical next step."}}'
+            def read(self,*args):return json.dumps(answer).encode()
         def route(req,*args,**kwargs):
             if getattr(req,"full_url","")=="http://127.0.0.1:11434/api/chat":
                 payload=json.loads(req.data);self.assertEqual(payload["messages"][0]["role"],"system");return Response()
             return original(req,*args,**kwargs)
         with patch.object(m,"MODEL","test-model"),patch.object(m.urllib.request,"urlopen",side_effect=route):
             self.assertEqual(self.post(data),(200,{"reply":"Consider a practical next step.","mood":"reflecting"}))
+            answer.update(done_reason="length")
+            self.assertEqual(self.post(data)[0],502)
+            answer.update(done_reason="stop",message={"content":"Okay, the user wants a response."})
+            self.assertEqual(self.post(data)[0],502)
 if __name__=="__main__":unittest.main()
