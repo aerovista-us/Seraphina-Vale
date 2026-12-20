@@ -1,0 +1,40 @@
+// V8.1: same-origin, explicit allowlist persona registry.
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function validatePersona(p) {
+  const limits = {id:80,name:100,title:160,voice:300,description:2000};
+  if (!p || typeof p !== "object" || Array.isArray(p) || Object.keys(p).length !== 7 || p.schema !== "aerovista.persona.v1") throw Error("Invalid persona schema");
+  for (const [key,max] of Object.entries(limits)) {
+    if (typeof p[key] !== "string" || [...p[key]].length > max) throw Error("Invalid "+key);
+  }
+  if (!slug.test(p.id) || !/\S/.test(p.name) || typeof p.accent !== "string" || !/^#[0-9a-fA-F]{6}$/.test(p.accent)) throw Error("Invalid persona identity");
+  return Object.freeze({...p});
+}
+export function validateRegistry(r) {
+  if (!r || r.schema !== "aerovista.persona.registry.v1" || !Array.isArray(r.personas)) throw Error("Invalid registry");
+  const ids = new Set();
+  for (const p of r.personas) {
+    if (!p || typeof p.id !== "string" || !slug.test(p.id) || p.id.length > 80 || ids.has(p.id) || p.package !== p.id+".json" || !["active","draft","disabled"].includes(p.status)) throw Error("Invalid registry entry");
+    ids.add(p.id);
+  }
+  if (!r.personas.some(p=>p.id===r.defaultPersona && p.status==="active")) throw Error("Invalid default persona");
+  return Object.freeze({schema:r.schema,defaultPersona:r.defaultPersona,personas:Object.freeze(r.personas.map(p=>Object.freeze({...p})))});
+}
+export async function loadRegistry(fetcher=globalThis.fetch) {
+  const read = async name => {
+    const response = await fetcher(new URL(name,import.meta.url),{credentials:"same-origin",redirect:"error"});
+    if (!response.ok) throw Error("Persona resource unavailable");
+    return response.json();
+  };
+  const registry = validateRegistry(await read("registry.json"));
+  return Object.freeze({
+    defaultPersona:registry.defaultPersona,
+    list:()=>registry.personas.filter(p=>p.status==="active"),
+    async load(id=registry.defaultPersona) {
+      const entry=registry.personas.find(p=>p.id===id && p.status==="active");
+      if (!entry) throw Error("Persona not active");
+      const persona=validatePersona(await read(entry.package));
+      if (persona.id!==entry.id) throw Error("Persona identity mismatch");
+      return persona;
+    }
+  });
+}
