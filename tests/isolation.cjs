@@ -38,9 +38,13 @@ async function check(browser,width,origin){
     await p.getByText(id==='sample'?/Sample Guide •/:/Seraphina Vale •/).waitFor();
   };
   await p.getByText(/Seraphina Vale •/).waitFor();
+  await p.getByText('Knowledge library',{exact:true}).click();
+  await p.getByText('The unmarked road',{exact:true}).waitFor();
   await p.fill('#personaName','First draft');
   await button('Save local draft');
   await select('sample');
+  await p.getByText(/Knowledge unavailable/).waitFor();
+  assert.equal(await p.getByText('The unmarked road',{exact:true}).count(),0);
   await button('Save local draft');
   assert.match(await p.innerText('#personaStatus'),/matching/);
   await button('Restore local draft');
@@ -70,9 +74,14 @@ async function check(browser,width,origin){
   assert.equal(await p.locator('#layers button').count(),0);
   await p.click('#restore');
   await p.locator('#layers button').first().waitFor();
-  const dl=p.waitForEvent('download');
-  await p.click('#png');
-  const png=fs.readFileSync(await (await dl).path());
+  // The catalog thumbnail and canvas layer decode independently.
+  await p.waitForFunction(()=>{
+    const canvas=document.getElementById('scene');
+    const pixels=new Uint32Array(canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.buffer);
+    return pixels.some(pixel=>pixel!==pixels[0]);
+  },null,{timeout:15000,polling:200});
+  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.click('#png')]);
+  const png=fs.readFileSync(await dl.path());
   assert.equal(png.toString('ascii',1,4),'PNG');
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1280,720]);
   console.log(width,catalog.length,'catalog entries, scene restore and PNG passed');

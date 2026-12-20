@@ -24,11 +24,13 @@ function setup(section) {
   const message = panel.querySelector('p');
   const fields = {id:'personaId',name:'personaName',title:'personaTitle',
     voice:'personaVoice',description:'personaBio',accent:'personaColor'};
+  const knowledge = knowledgePanel(panel);
   let registry, preview, generation = 0;
 
   async function show(reload) {
     const current = ++generation;
     preview = null;
+    knowledge.reset('Loading knowledge…');
     copy.disabled = save.disabled = restore.disabled = discard.disabled = true;
     message.textContent = 'Loading preview…';
     try {
@@ -49,7 +51,17 @@ function setup(section) {
       message.textContent = [person.name, person.title, person.voice, person.description].filter(Boolean).join(' • ');
       copy.disabled = save.disabled = restore.disabled = discard.disabled = false;
     } catch {
-      if (generation === current) message.textContent = 'Preview unavailable. Refresh to retry. Editor unchanged.';
+      if (generation === current) {
+        knowledge.reset('Select an available persona to view its library.');
+        message.textContent = 'Preview unavailable. Refresh to retry. Editor unchanged.';
+      }
+      return;
+    }
+    try {
+      const library = await registry.loadKnowledge(preview.id);
+      if (generation === current) knowledge.show(library);
+    } catch {
+      if (generation === current) knowledge.reset('Knowledge unavailable. Refresh registry to retry.');
     }
   }
 
@@ -98,4 +110,64 @@ function setup(section) {
   restore.onclick = () => draftAction('restore');
   discard.onclick = () => draftAction('delete');
   show(true);
+}
+
+function knowledgePanel(panel) {
+  const box = document.createElement('details');
+  box.style.cssText = 'margin:1em 0;overflow-wrap:anywhere';
+  box.innerHTML = `
+    <summary style="cursor:pointer;color:#d6b77b">Knowledge library</summary>
+    <p>Read-only notes for the registered persona. These stay separate from editor drafts and JSON exports.</p>
+    <label>Search knowledge <input type="search" maxlength="120" autocomplete="off"></label>
+    <label>Knowledge category <select>
+      <option value="">All categories</option>
+      <option value="lore">Lore</option>
+      <option value="behavior">Behavior</option>
+      <option value="reference">Reference</option>
+    </select></label>
+    <p role="status"></p><div></div>`;
+  panel.append(box);
+  const search = box.querySelector('input');
+  const category = box.querySelector('select');
+  const status = box.querySelector('[role=status]');
+  const results = box.querySelector('div');
+  let library;
+
+  function reset(message) {
+    library = null;
+    results.replaceChildren();
+    search.value = category.value = '';
+    search.disabled = category.disabled = true;
+    status.textContent = message;
+  }
+  function render() {
+    if (!library) return;
+    const query = search.value.trim().toLowerCase();
+    const matches = library.entries.filter(item =>
+      (!category.value || item.kind === category.value) &&
+      [item.title, item.text, item.source].some(s => s.toLowerCase().includes(query)));
+    status.textContent = library.personaId + ' · Revision ' + library.revision +
+      ' · ' + matches.length + ' of ' + library.entries.length + ' entries';
+    results.replaceChildren();
+    for (const item of matches) {
+      const article = document.createElement('article');
+      const title = document.createElement('h3');
+      const body = document.createElement('p');
+      const source = document.createElement('small');
+      title.textContent = item.title;
+      body.textContent = item.text;
+      source.textContent = item.kind + ' · ' + item.source;
+      article.append(title, body, source);
+      results.append(article);
+    }
+  }
+  search.oninput = category.onchange = render;
+  return {
+    reset,
+    show(data) {
+      library = data;
+      search.disabled = category.disabled = false;
+      render();
+    }
+  };
 }

@@ -25,6 +25,34 @@ export function validateRegistry(r) {
   if (!r.personas.some(p=>p.id===r.defaultPersona && p.status==="active")) throw Error("Invalid default persona");
   return Object.freeze({schema:r.schema,defaultPersona:r.defaultPersona,personas:Object.freeze(r.personas.map(p=>Object.freeze({...p})))});
 }
+// Plain editorial content only. Source labels are never fetched.
+export function validateKnowledge(data, id) {
+  if (!exact(data, ["schema","personaId","revision","entries"]) ||
+      data.schema !== "aerovista.knowledge.v1" ||
+      typeof id !== "string" || id.length > 80 || !slug.test(id) || data.personaId !== id ||
+      !Number.isSafeInteger(data.revision) || data.revision < 1 ||
+      !Array.isArray(data.entries) || data.entries.length > 100) {
+    throw Error("Invalid knowledge library");
+  }
+  const ids = new Set();
+  const entries = data.entries.map(item => {
+    if (!exact(item, ["id","kind","title","text","source"]) ||
+        typeof item.id !== "string" || item.id.length > 80 || !slug.test(item.id) ||
+        ids.has(item.id) || !["lore","behavior","reference"].includes(item.kind)) {
+      throw Error("Invalid knowledge entry");
+    }
+    for (const [field, limit] of [["title",120],["text",2000],["source",240]]) {
+      const value = item[field];
+      if (typeof value !== "string" || !value.trim() || [...value].length > limit) {
+        throw Error("Invalid knowledge " + field);
+      }
+    }
+    ids.add(item.id);
+    return Object.freeze({...item});
+  });
+  return Object.freeze({...data, entries:Object.freeze(entries)});
+}
+
 export async function loadRegistry(fetcher=globalThis.fetch, {timeoutMs=8000}={}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) {
     throw new RangeError("Invalid registry timeout");
@@ -52,12 +80,20 @@ export async function loadRegistry(fetcher=globalThis.fetch, {timeoutMs=8000}={}
     }
   };
   const registry = validateRegistry(await read("registry.json"));
+  function active(id) {
+    const entry = registry.personas.find(p => p.id === id && p.status === "active");
+    if (!entry) throw Error("Persona not active");
+    return entry;
+  }
   return Object.freeze({
     defaultPersona:registry.defaultPersona,
     list:()=>registry.personas.filter(p=>p.status==="active"),
+    async loadKnowledge(id=registry.defaultPersona) {
+      const entry = active(id);
+      return validateKnowledge(await read(entry.id + ".knowledge.json"), entry.id);
+    },
     async load(id=registry.defaultPersona) {
-      const entry=registry.personas.find(p=>p.id===id && p.status==="active");
-      if (!entry) throw Error("Persona not active");
+      const entry = active(id);
       const persona=validatePersona(await read(entry.package));
       if (persona.id!==entry.id) throw Error("Persona identity mismatch");
       return persona;

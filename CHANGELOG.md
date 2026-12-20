@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.3 development — 2026-12-19
+
+- Added six curated notes for Seraphina and a versioned [knowledge contract](personas/README.md).
+- Search and filter registered knowledge in Studio without changing editor drafts or exports.
+- Reject mismatched library identities, drop stale responses and keep metadata editing available when knowledge loading fails.
+- See [acceptance evidence](docs/V8-3-KNOWLEDGE.md).
+
 ## 8.2 development — 2026-12-19
 
 - Save, restore and delete one local metadata draft per registered persona. Drafts require explicit actions.
