@@ -1,0 +1,26 @@
+{
+  "schema": "aerovista.voice.v1",
+  "personaId": "seraphina-vale",
+  "revision": 1,
+  "language": "en-US",
+  "delivery": {
+    "reflection": {
+      "rate": 0.82,
+      "pitch": 0.85,
+      "direction": "Warm and deliberate. Let the question linger.",
+      "sample": "Before you turn the next card, tell me what you hoped the first one would say."
+    },
+    "conversation": {
+      "rate": 0.94,
+      "pitch": 0.9,
+      "direction": "Conversational, with a trace of dry humor.",
+      "sample": "I put the kettle on. You can start wherever you like, even in the middle."
+    },
+    "story": {
+      "rate": 0.86,
+      "pitch": 0.88,
+      "direction": "Set an unhurried rhythm, as if telling a story across a small table.",
+      "sample": "By the time the traveler reached the crossroads, the rain had washed every name from the map."
+    }
+  }
+}

@@ -26,6 +26,7 @@ async function check(browser,width) {
       if(hold) await held;
       return route.fulfill({json:wrongOwner?notes:guide});
     }
+    if(path==='personas/sample.voice.json') return route.fulfill({status:404});
     if(path==='personas/sample.json') return route.fulfill(fail?{status:503}:{json:sample});
     if(!/^(studio|personas)\/[a-z.-]+\.(html|js|mjs|json)$/.test(path)) return route.fulfill({status:404});
     return route.fulfill({path,contentType:path.endsWith('.html')?'text/html':path.endsWith('.json')?'application/json':'text/javascript'});

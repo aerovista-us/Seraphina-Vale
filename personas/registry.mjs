@@ -53,6 +53,33 @@ export function validateKnowledge(data, id) {
   return Object.freeze({...data, entries:Object.freeze(entries)});
 }
 
+export function validateVoice(data, id) {
+  const modes = ["reflection","conversation","story"];
+  if (!exact(data, ["schema","personaId","revision","language","delivery"]) ||
+      data.schema !== "aerovista.voice.v1" || data.personaId !== id ||
+      typeof id !== "string" || id.length > 80 || !slug.test(id) ||
+      !Number.isSafeInteger(data.revision) || data.revision < 1 ||
+      typeof data.language !== "string" || !/^[a-z]{2}-[A-Z]{2}$/.test(data.language) ||
+      !exact(data.delivery, modes)) throw Error("Invalid voice profile");
+  const delivery = {};
+  for (const mode of modes) {
+    const preset = data.delivery[mode];
+    if (!exact(preset, ["rate","pitch","direction","sample"])) throw Error("Invalid delivery");
+    for (const key of ["rate","pitch"]) {
+      const value = preset[key];
+      if (!Number.isFinite(value) || value < 0.5 || value > 1.5 ||
+          Number(value.toFixed(2)) !== value) throw Error("Invalid voice " + key);
+    }
+    for (const key of ["sample","direction"]) {
+      const value = preset[key];
+      if (typeof value !== "string" || !value.trim() || [...value].length > 300)
+        throw Error("Invalid voice " + key);
+    }
+    delivery[mode] = Object.freeze({...preset});
+  }
+  return Object.freeze({...data, delivery:Object.freeze(delivery)});
+}
+
 export async function loadRegistry(fetcher=globalThis.fetch, {timeoutMs=8000}={}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) {
     throw new RangeError("Invalid registry timeout");
@@ -88,6 +115,10 @@ export async function loadRegistry(fetcher=globalThis.fetch, {timeoutMs=8000}={}
   return Object.freeze({
     defaultPersona:registry.defaultPersona,
     list:()=>registry.personas.filter(p=>p.status==="active"),
+    async loadVoice(id=registry.defaultPersona) {
+      const entry = active(id);
+      return validateVoice(await read(entry.id + ".voice.json"), entry.id);
+    },
     async loadKnowledge(id=registry.defaultPersona) {
       const entry = active(id);
       return validateKnowledge(await read(entry.id + ".knowledge.json"), entry.id);

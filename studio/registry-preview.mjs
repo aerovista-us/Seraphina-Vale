@@ -1,3 +1,4 @@
+import { voicePanel } from './voice-panel.mjs';
 import { loadRegistry, validatePersona } from '../personas/registry.mjs';
 
 const editor = document.getElementById('personaId')?.closest('section');
@@ -24,12 +25,14 @@ function setup(section) {
   const message = panel.querySelector('p');
   const fields = {id:'personaId',name:'personaName',title:'personaTitle',
     voice:'personaVoice',description:'personaBio',accent:'personaColor'};
+  const voice = voicePanel(panel);
   const knowledge = knowledgePanel(panel);
   let registry, preview, generation = 0;
 
   async function show(reload) {
     const current = ++generation;
     preview = null;
+    voice.reset('Loading voice profile…');
     knowledge.reset('Loading knowledge…');
     copy.disabled = save.disabled = restore.disabled = discard.disabled = true;
     message.textContent = 'Loading preview…';
@@ -52,11 +55,17 @@ function setup(section) {
       copy.disabled = save.disabled = restore.disabled = discard.disabled = false;
     } catch {
       if (generation === current) {
+        voice.reset('Select an available persona to preview its voice.');
         knowledge.reset('Select an available persona to view its library.');
         message.textContent = 'Preview unavailable. Refresh to retry. Editor unchanged.';
       }
       return;
     }
+    registry.loadVoice(preview.id).then(profile => {
+      if (generation === current) voice.show(profile);
+    }).catch(() => {
+      if (generation === current) voice.reset('Voice profile unavailable. Refresh registry to retry.');
+    });
     try {
       const library = await registry.loadKnowledge(preview.id);
       if (generation === current) knowledge.show(library);

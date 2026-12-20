@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.4 development — 2026-12-19
+
+- Added [voice profiles](personas/README.md) and separate reflection, conversation and story settings for Seraphina.
+- Preview a fixed sample in Studio, change browser voice, rate or pitch, and stop or reset playback.
+- The Oracle retains its prior settings during loading or if profile validation fails.
+- [Browser coverage and listening checklist](docs/V8-4-VOICE.md).
+
 ## 8.3 development — 2026-12-19
 
 - Added six curated notes for Seraphina and a versioned [knowledge contract](personas/README.md).

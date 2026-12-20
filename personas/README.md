@@ -11,3 +11,15 @@ The v1 envelope contains exactly schema (`aerovista.knowledge.v1`), personaId, r
 Studio searches the selected registered library independently of the metadata editor. Switching clears previous notes and filters. A missing or invalid file leaves the library unavailable. Refresh registry to try again. Saving, importing and exporting metadata leaves knowledge unchanged.
 
 These static files are readable by anyone with access to the host. Only include publishable material. Behavior notes are editorial guidance. The Oracle does not execute or send them to an inference service.
+
+## Voice profiles
+
+The optional sibling file `<id>.voice.json` holds public narration settings separately from the short editorial voice field in persona metadata. Use `seraphina-vale.voice.json` as a template. Set schema to `aerovista.voice.v1`, personaId to the registered ID, revision to a positive integer, and language to a two-letter language and uppercase two-letter region such as en-US. Increment revision on changes.
+
+Delivery contains exactly reflection, conversation and story. Each preset requires rate and pitch from 0.50 to 1.50 in steps of 0.01 plus nonblank direction and sample strings of up to 300 characters each. No extra fields are allowed. The sample is public text for Studio playback. Direction is editorial guidance only.
+
+The registry method `loadVoice(id)` returns a validated, frozen profile. It uses active entries and a same-directory filename derived from the registry ID. The Oracle reads the fixed deployment identity. Studio uses the selected registered identity. Temporary adjustments never change a metadata export or save a device-specific voice identifier.
+
+### Future EchoVerse and Kokoro adapters
+
+Use persona ID, revision, language and delivery mode to choose an approved provider-side voice. Translate supported rate and pitch controls at the adapter boundary and expose unsupported controls explicitly. Browser pitch values do not guarantee equivalent output on another engine. Keep credentials, URLs, provider identities and consent decisions outside these files. No adapter sends text to either service in V8.4.
