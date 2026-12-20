@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.5 development — 2026-12-19
+
+- Seven-stage Character Creation Wizard with identity, personality, appearance, knowledge, voice, validation and export.
+- Versioned portable bundle, local draft resume and extraction into existing persona contracts.
+- Lenora Voss admission candidate based on the canonical profile, held outside the active registry.
+- See [acceptance evidence](docs/V8-5-WIZARD.md).
+
 ## 8.4 development — 2026-12-19
 
 - Added [voice profiles](personas/README.md) and separate reflection, conversation and story settings for Seraphina.
