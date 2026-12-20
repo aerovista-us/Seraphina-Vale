@@ -11,9 +11,12 @@ test('candidate roundtrips through JSON and splits into existing contracts',()=>
   for(const suffix of ['.json','.knowledge.json','.voice.json','.bundle.json'])assert.ok(parts['lenora-voss'+suffix]);
   assert.deepEqual(parts['lenora-voss.json'],original.persona);
 });
-test('candidate is not registered',async()=>{
+test('Lenora admitted in development with a separate mapped bundle',async()=>{
   const r=JSON.parse(await readFile(new URL('../personas/registry.json',import.meta.url)));
-  assert.ok(!r.personas.some(p=>p.id===original.persona.id));
+  assert.ok(r.personas.some(p=>p.id===original.persona.id&&p.status==='active'));
+  const mapped=JSON.parse(await readFile(new URL('../personas/lenora-voss.bundle.json',import.meta.url)));
+  assert.deepEqual(mapped.persona,original.persona);
+  assert.ok(mapped.appearance.portrait.startsWith('images/lenora-voss/'));
 });
 test('new unfinished bundle cannot export',()=>assert.throws(()=>validateBundle(newBundle())));
 for(const [name,mutate] of Object.entries({

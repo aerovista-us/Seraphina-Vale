@@ -1,0 +1,26 @@
+{
+  "schema": "aerovista.voice.v1",
+  "personaId": "byte",
+  "revision": 1,
+  "language": "en-US",
+  "delivery": {
+    "reflection": {
+      "rate": 0.94,
+      "pitch": 1,
+      "direction": "Thoughtful and warm.",
+      "sample": "Take a breath. What is the smallest useful step we can actually test?"
+    },
+    "conversation": {
+      "rate": 1.03,
+      "pitch": 1.08,
+      "direction": "Bright, clear, playful.",
+      "sample": "Hey, let’s make something clever today. One working piece at a time."
+    },
+    "story": {
+      "rate": 0.93,
+      "pitch": 1.02,
+      "direction": "Curious, expressive, slightly cinematic.",
+      "sample": "The workshop lights flickered awake, and an idea suddenly had somewhere to go."
+    }
+  }
+}

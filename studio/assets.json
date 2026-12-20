@@ -938,5 +938,17 @@
     {
         "path":  "images/segments/wooden-table/wooden-table-4.png",
         "category":  "wooden-table"
+    },
+    {
+        "path":  "images/lenora-voss/frame-01.webp",
+        "category":  "Lenora Voss"
+    },
+    {
+        "path":  "images/lenora-voss/frame-04.webp",
+        "category":  "Lenora Voss"
+    },
+    {
+        "path":  "images/byte/performer.webp",
+        "category":  "Byte"
     }
 ]

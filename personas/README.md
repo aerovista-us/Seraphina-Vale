@@ -33,3 +33,20 @@ The wizard creates and imports a full bundle and extracts the three compatible s
 Local wizard drafts use a separate one-slot browser record with schema aerovista.wizard-draft.v1 and stage 0–6. Blank fields are allowed in drafts; invalid data is rejected. A complete export must pass all contracts. Save or restore explicitly; this slot does not overwrite registered Studio drafts. No access grant, registration, server call or publication follows export.
 
 Admission review: check identity uniqueness, review source and content permissions, verify actual artwork on the target host, listen to voice samples, extract the metadata/knowledge/voice files, and run candidate acceptance before adding an active registry entry. Keep the full bundle for editing. V8.5 adds a Lenora draft under personas/candidates/, with no registry change.
+
+
+## Shared character experiences (V8.6)
+
+In the development checkout, serve the repository root over HTTP and open `characters/index.html`. The gallery enumerates active registry entries and uses `?persona=<id>` for direct links. Seraphina remains the default. The original Violet Lantern remains separately accessible.
+
+Each registered character must have a complete bundle at `<id>.bundle.json` plus the three sibling profile files created by the wizard. `loadRegisteredBundle` verifies the active entry, validates all package sections and checks that metadata, knowledge and voice exactly match the separate profiles. Unknown identities and divergent packages fail without falling back to another character's data. The registered personality and appearance are taken from the complete bundle.
+
+To add another development character:
+
+1. Create or import a complete bundle using the wizard.
+2. Review identity, boundaries, curated knowledge and narration. Copy only reviewed image assets into a dedicated images/<id>/ folder and append those paths to the Studio catalog.
+3. Export the full bundle and its metadata, knowledge and voice JSON files into personas/. Keep the IDs consistent.
+4. Add an active entry to the development registry after review. The gallery needs no new character-specific code. Existing profiles and the default stay unchanged.
+5. Run Node contract tests and browser acceptance. Verify asset decoding, independent notes and narration and check for broken references before any separately approved release.
+
+Gallery data uses explicit Save local records, with a separate unencrypted browser slot per character at aerovista-character-v1:<id>. This is application-state separation within a browser, not authentication or security isolation. Gallery records are separate from Violet Lantern records and wizard drafts. No server-side memory or live inference is connected. The VCLIQ agent team and Byte's operational tools are outside this application.

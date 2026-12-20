@@ -115,6 +115,11 @@ export async function loadRegistry(fetcher=globalThis.fetch, {timeoutMs=8000}={}
   return Object.freeze({
     defaultPersona:registry.defaultPersona,
     list:()=>registry.personas.filter(p=>p.status==="active"),
+    // Bundle data is checked against the sibling contracts by loadRegisteredBundle.
+    async readBundle(id=registry.defaultPersona) {
+      const entry = active(id);
+      return read(entry.id + ".bundle.json");
+    },
     async loadVoice(id=registry.defaultPersona) {
       const entry = active(id);
       return validateVoice(await read(entry.id + ".voice.json"), entry.id);

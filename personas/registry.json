@@ -6,6 +6,16 @@
       "id": "seraphina-vale",
       "package": "seraphina-vale.json",
       "status": "active"
+    },
+    {
+      "id": "lenora-voss",
+      "package": "lenora-voss.json",
+      "status": "active"
+    },
+    {
+      "id": "byte",
+      "package": "byte.json",
+      "status": "active"
     }
   ]
 }

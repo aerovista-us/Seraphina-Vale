@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.6 development — 2026-12-20
+
+- Shared Persona Gallery with Seraphina, Lenora and Byte, each backed by its own validated registered package.
+- Curated character conversation topics, voice previews, artwork galleries and opt-in local notes.
+- Lenora's two selected portfolio portraits and Byte's existing performer artwork mapped into Studio.
+- Independent browser acceptance, including a simulated fourth persona and isolated records.
+- [Acceptance and future admission](docs/V8-6-PLATFORM.md).
+
 ## 8.5 development — 2026-12-19
 
 - Seven-stage Character Creation Wizard with identity, personality, appearance, knowledge, voice, validation and export.

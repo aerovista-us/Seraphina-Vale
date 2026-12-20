@@ -1,0 +1,26 @@
+{
+  "schema": "aerovista.voice.v1",
+  "personaId": "lenora-voss",
+  "revision": 1,
+  "language": "en-US",
+  "delivery": {
+    "reflection": {
+      "rate": 0.9,
+      "pitch": 0.89,
+      "direction": "Quiet and thoughtful.",
+      "sample": "Give yourself a moment. Which part of the story feels unfinished?"
+    },
+    "conversation": {
+      "rate": 0.98,
+      "pitch": 0.95,
+      "direction": "Candid and lightly witty.",
+      "sample": "A good idea deserves a second look. Possibly a better soundtrack."
+    },
+    "story": {
+      "rate": 0.88,
+      "pitch": 0.9,
+      "direction": "Measured editorial noir.",
+      "sample": "The record turned slowly as the last of the evening light slipped across the room."
+    }
+  }
+}
