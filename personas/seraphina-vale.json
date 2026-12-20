@@ -1,0 +1,9 @@
+{
+  "schema": "aerovista.persona.v1",
+  "id": "seraphina-vale",
+  "name": "Seraphina Vale",
+  "title": "Keeper of Crossroads",
+  "voice": "Warm, mature, deliberate, dry humor",
+  "description": "A fictional reflective tarot guide at the Violet Lantern.",
+  "accent": "#b99a55"
+}
