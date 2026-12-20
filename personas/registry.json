@@ -1,0 +1,11 @@
+{
+  "schema": "aerovista.persona.registry.v1",
+  "defaultPersona": "seraphina-vale",
+  "personas": [
+    {
+      "id": "seraphina-vale",
+      "package": "seraphina-vale.json",
+      "status": "active"
+    }
+  ]
+}
