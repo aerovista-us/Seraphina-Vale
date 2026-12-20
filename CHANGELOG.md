@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.2 development — 2026-12-19
+
+- Save, restore and delete one local metadata draft per registered persona. Drafts require explicit actions.
+- Bind Oracle chat, preferences, readings and journal storage to a fixed deployment identity. Preserve Seraphina’s existing keys.
+- Added [isolation and regression checks](docs/V8-2-ISOLATION.md) using a synthetic second identity and the real Studio catalog.
+
 ## 8.1 development — 2026-12-19
 
 - Validate registry and entry keys. Abort stalled package and registry reads after eight seconds by default.
