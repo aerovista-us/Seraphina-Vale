@@ -1,14 +1,17 @@
 import {loadRegistry} from '../personas/registry.mjs';
 import {loadRegisteredBundle,blankRecord,readRecord,writeRecord,deleteRecord} from '../personas/platform.mjs';
+import {inferencePanel} from './inference.mjs';
 import {voicePanel} from '../studio/voice-panel.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
 const button=(t,fn)=>{const b=node('button',t);b.type='button';b.onclick=fn;return b};
 const assetUrl=path=>'../'+path.split('/').map(encodeURIComponent).join('/');
 const voice=voicePanel($('voice'));
+const inference=inferencePanel($('inference'));
 let registry,bundle,record,generation=0;
 function reset(){
   bundle=record=null;
+  inference.reset();
   voice.reset('Loading voice profile…');
   $('experience').hidden=true;
   $('portrait').removeAttribute('src');$('portrait').hidden=true;
@@ -56,7 +59,7 @@ function render(){
     }));
   }
   try{record=readRecord(localStorage,bundle);}catch{record=blankRecord(p.id);$('recordStatus').textContent='Saved records unavailable. Existing storage was not changed.';}
-  showRecord();voice.show(bundle.voice);$('experience').hidden=false;
+  showRecord();voice.show(bundle.voice);inference.show(p);$('experience').hidden=false;
 }
 $('journal').oninput=()=>{if(record){record.journal=$('journal').value;$('recordStatus').textContent='Unsaved reflection.';}};
 $('save').onclick=()=>{if(!bundle)return;try{writeRecord(localStorage,bundle,record);$('recordStatus').textContent='Saved records for '+bundle.persona.name+'.'}catch{$('recordStatus').textContent='Storage unavailable. Records were not saved.'}};

@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.7 development — 2026-12-21
+
+- Shared loopback inference preview using validated registered character bundles and an optional local Ollama adapter.
+- Explicit session-only AI opt-in, bounded dialogue context, cancellation, failure handling and separate scripted topics and journals.
+- Automated and Edge acceptance with a simulated provider; live-model acceptance remains open.
+- [Operator guide and test evidence](docs/V8-7-INFERENCE.md).
+
 ## 8.6 development — 2026-12-20
 
 - Shared Persona Gallery with Seraphina, Lenora and Byte, each backed by its own validated registered package.
