@@ -1,15 +1,24 @@
-// Explicit, session-only inference. Local records never enter this module.
+// Explicit session inference and opt-in portable conversation snapshots.
+import {appendPair} from '../personas/memory.mjs';
+import {memoryPanel} from './memory-panel.mjs';
 export function inferencePanel(root){
   const get=id=>root.querySelector('#'+id);
   const opt=get('aiOptIn'),form=get('aiForm'),input=get('aiInput'),send=get('aiSend'),stop=get('aiStop'),status=get('aiStatus'),out=get('aiTranscript'),refresh=get('aiRefresh');
   let persona=null,epoch=0,statusEpoch=0,ready=false,turns=[],pending=null;
+  const memory=memoryPanel(get('memory'),{
+    turns:()=>turns,
+    busy:()=>!!pending,
+    enabled:()=>ready&&opt.checked,
+    resume(messages){turns=messages.map(m=>({...m}));input.value='';renderTurns();status.textContent='Saved conversation loaded. Recent turns will be included with your next message.';controls();},
+    clear(){epoch++;statusEpoch++;pending?.abort();pending=null;turns=[];input.value='';out.replaceChildren();status.textContent='AI session cleared. No saved context is active.';controls();if(!ready&&persona)check();}
+  });
   const local=location.protocol==='http:'&&location.hostname==='127.0.0.1';
   function controls(){
     opt.disabled=!ready;form.hidden=!ready||!opt.checked;
-    send.disabled=!!pending;stop.disabled=!pending;input.disabled=!!pending;refresh.disabled=!!pending;
+    send.disabled=!!pending;stop.disabled=!pending;input.disabled=!!pending;refresh.disabled=!!pending;memory.update();
   }
   function reset(){
-    epoch++;statusEpoch++;pending?.abort();pending=null;persona=null;ready=false;turns=[];opt.checked=false;input.value='';out.replaceChildren();
+    memory.reset();epoch++;statusEpoch++;pending?.abort();pending=null;persona=null;ready=false;turns=[];opt.checked=false;input.value='';out.replaceChildren();
     status.textContent='Scripted mode. Local AI has not been enabled.';controls();
   }
   async function check(){
@@ -30,6 +39,7 @@ export function inferencePanel(root){
     const label=document.createElement('strong');label.textContent=role==='user'?'You':persona.name+' · AI preview';
     const p=document.createElement('p');p.textContent=text;article.append(label,p);out.append(article);out.scrollTop=out.scrollHeight;
   }
+  function renderTurns(){out.replaceChildren();for(const turn of turns)message(turn.role,turn.content);}
   opt.onchange=()=>{
     if(!opt.checked){epoch++;pending?.abort();pending=null;turns=[];input.value='';out.replaceChildren();}
     status.textContent=opt.checked?'AI enabled for this character. Messages are sent to the local preview model.':'AI disabled. Session cleared.';controls();
@@ -50,11 +60,11 @@ export function inferencePanel(root){
       if(current!==epoch)return;
       if(controller.signal.aborted)throw Error('cancelled');
       if(data.personaId!==id||typeof data.reply!=='string'||!data.reply.trim()||data.reply.length>2000)throw Error('invalid response');
-      turns=[...messages,{role:'assistant',content:data.reply}].slice(-8);
-      message('user',text);message('assistant',data.reply);input.value='';status.textContent='Local AI response received.';
+      turns=appendPair(turns,text,data.reply);
+      renderTurns();input.value='';status.textContent='Local AI response received.';
     }catch{if(current===epoch)status.textContent=controller.signal.aborted?'Stopped. Your message was not added.':'Local AI unavailable or request failed. Your message is ready to retry.';}
     finally{if(current===epoch&&pending===controller){pending=null;controls();}}
   };
   reset();
-  return {reset,show(p){reset();persona=p;check();}};
+  return {reset,show(p){reset();persona=p;memory.show(p);check();}};
 }

@@ -1,8 +1,10 @@
 # Local AI preview
 
-## Shared character gallery (V8.7 development)
+## Shared character gallery (V8.8 development)
 
 From the repository root, run `node runtime/platform-server.mjs` using Node 22+. Open http://127.0.0.1:8766/characters/. The preview is scripted-only by default. Optionally set PERSONA_MODEL to the exact name of an already installed local Ollama model. No model is installed automatically. This adapter is loopback-only and is not authenticated or production-ready. Do not expose through a reverse proxy. See [V8.7 acceptance and operator guide](../docs/V8-7-INFERENCE.md).
+
+Optional local conversation snapshots are managed by the browser, with explicit save, resume, inspection, export/import and deletion. No new backend endpoint or storage. See [V8.8 operator guide](../docs/V8-8-MEMORY.md).
 
 ## Historical Seraphina gateway (unchanged)
 

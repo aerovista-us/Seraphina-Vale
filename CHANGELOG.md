@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.8 development — 2026-12-21
+
+- Optional local conversation snapshots with per-character retention, explicit save and resume, inspection, JSON export/import and selective deletion.
+- Strict versioned snapshot validation, bounded context, expiry on access, optimistic cross-tab detection and separate journal/topic data.
+- [Operator guide, acceptance evidence and next gates](docs/V8-8-MEMORY.md).
+
 ## 8.7 development — 2026-12-21
 
 - Shared loopback inference preview using validated registered character bundles and an optional local Ollama adapter.

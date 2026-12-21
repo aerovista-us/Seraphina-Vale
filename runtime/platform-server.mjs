@@ -9,7 +9,7 @@ import {loadRegisteredBundle} from '../personas/platform.mjs';
 const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript; charset=utf-8'};
 const failureStatus={invalid_request:400,persona_unavailable:404,busy:429,disabled:503,provider_unavailable:503,provider_timeout:504,provider_invalid:502,cancelled:408};
-const publicPages=new Set(['characters/index.html','characters/app.mjs','characters/inference.mjs','studio/voice-panel.mjs','personas/registry.mjs','personas/bundle.mjs','personas/platform.mjs','personas/registry.json']);
+const publicPages=new Set(['characters/index.html','characters/app.mjs','characters/inference.mjs','characters/memory-panel.mjs','personas/memory.mjs','studio/voice-panel.mjs','personas/registry.mjs','personas/bundle.mjs','personas/platform.mjs','personas/registry.json']);
 async function staticFiles(){
   const allowed=new Set(publicPages);
   const registry=await diskRegistry();
